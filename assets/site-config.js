@@ -18,6 +18,13 @@ window.SITE_CONFIG = {
   smsProgramName: '',       // e.g. 'Morel Credit & Funding Client Updates'
   effectiveDate: '',        // date the legal pages take effect, e.g. 'January 5, 2027'
 
+  clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (the "Client login" button)
+  cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
+  resultsApproved: false,   // set true ONLY when every result and quote on the page has proof and a signed release.
+                            // While false, results show in preview but hide automatically once previewMode is false.
+  serviceArea: ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island'], // used in the business details Google reads
+  mobileBar: true,          // Call / Text / Book bar on phones
+
   bookingEmbedUrl: '',      // GoHighLevel calendar link, shown on the thank-you page
   metaPixelId: '',          // Meta Pixel ID; leave blank until the ad account exists
   turnstileSiteKey: '',     // optional Cloudflare Turnstile spam check (free)

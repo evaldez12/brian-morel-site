@@ -172,17 +172,17 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 footer{background:var(--black);color:var(--muted-d);padding:40px 0;font-size:12px;line-height:1.6;border-top:1px solid var(--line-d)}
 footer .wrap{display:grid;grid-template-columns:1fr auto;gap:30px}
-footer .links{display:flex;gap:18px;font-weight:600}
+footer .links{display:flex;gap:18px;font-weight:600;flex-wrap:wrap;row-gap:10px}
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
 .rv{opacity:0;transform:translateY(36px)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
-<body data-giveaway-pill>
+<body data-giveaway-pill data-main-site>
 <nav><div class="bar">
   <a href="#top" class="logo"><i>BM</i>Brian Morel</a>
-  <div class="links"><a href="#process">Process</a><a href="#services">Services</a><a href="#results">Results</a><a href="#faq">FAQ</a></div>
-  <a href="#book" class="btn p">Book a free call</a>
+  <div class="links"><a href="#process">Process</a><a href="#services">Services</a><a href="#results" data-result>Results</a><a href="#faq">FAQ</a></div>
+  <span class="bm-navr"><a href="#" class="bm-login" data-client-portal>Client login</a><a href="#book" class="btn p">Book a free call</a></span>
 </div></nav>
 
 <header class="hero dark" id="top">
@@ -192,11 +192,11 @@ footer .links{display:flex;gap:18px;font-weight:600}
       <div class="eyebrow">Credit repair · Funding strategy</div>
       <h1>Fix your credit.<br><span>Fund your life.</span></h1>
       <p class="lead">Brian Morel removes the negative items holding your score down, then builds you a clear plan for higher limits, personal funding, and business capital.</p>
-      <div class="cta"><a href="#book" class="btn p">Book a free consultation</a><a href="#results" class="btn o">See client results</a></div>
+      <div class="cta"><a href="#book" class="btn p">Book a free consultation</a><a href="#results" class="btn o" data-result>See client results</a></div>
       <div class="proof"><div class="avs"><i>EQ</i><i>TU</i><i>EX</i></div><div><b>All 3 bureaus</b> audited on your free call</div></div>
     </div>
     <div class="hero-right">
-      <div class="pill" id="pill"><i>✓</i>25 negative items deleted</div>
+      <div class="pill" id="pill" data-result><i>✓</i>25 negative items deleted</div>
       <div class="scorecard"><div class="t">TransUnion · live</div><div class="v"><span id="heroScore">548</span><em id="heroDelta">+0</em></div><svg viewBox="0 0 220 46" preserveAspectRatio="none"><path id="heroPath" d="M0 40 L30 38 L60 36 L90 30 L120 24 L150 14 L185 10 L220 4"/></svg></div>
     </div>
   </div>
@@ -204,7 +204,7 @@ footer .links{display:flex;gap:18px;font-weight:600}
 
 <div class="strip dark"><div class="wrap"><span>Trusted on Instagram by <b>2,600+ followers</b></span><span><b>3-bureau</b> audits</span><span><b>Written</b> funding game plans</span><span><b>Free</b> 20-minute consultation</span></div></div>
 
-<section class="light" id="results">
+<section class="light" id="results" data-result>
   <div class="wrap">
     <div class="rv"><div class="eyebrow">Real client numbers</div><h2>Results from real reports.</h2><p class="lead">Every figure below is pulled from a client's actual bureau update. Names hidden, numbers untouched.</p></div>
     <div class="stats">
@@ -213,6 +213,7 @@ footer .links{display:flex;gap:18px;font-weight:600}
       <div class="stat rv"><b><span data-count="749">0</span></b><span>Highest client score reached this year</span></div>
       <div class="stat rv"><b><span data-count="45">0</span><small>days</small></b><span>Typical first round, start to first deletions</span></div>
     </div>
+    <p data-results-note></p>
   </div>
 </section>
 
@@ -249,7 +250,7 @@ footer .links{display:flex;gap:18px;font-weight:600}
   </div>
 </section>
 
-<section class="dark" id="testimonials">
+<section class="dark" id="testimonials" data-result>
   <div class="wrap">
     <div class="rv"><div class="eyebrow">Client stories</div><h2>From denied to approved.</h2></div>
     <div class="tgrid">
@@ -257,6 +258,7 @@ footer .links{display:flex;gap:18px;font-weight:600}
       <div class="tcard rv"><div><div class="stars">★★★★★</div><p style="margin-top:14px">"One round changed everything. 700+ club after a single round of work."</p></div><div><div class="score"><s>624</s><b>744</b><em>+120</em></div><div class="who">Client result · 7 items deleted · May 2026</div></div></div>
       <div class="tcard rv"><div><div class="stars">★★★★★</div><p style="margin-top:14px">"Thank you. Hit him up for your credit repair."</p></div><div><div class="score"><s>530</s><b>720</b><em>+190</em></div><div class="who">Client review · 3 months · May 2026</div></div></div>
     </div>
+    <p data-results-note></p>
   </div>
 </section>
 
@@ -312,7 +314,7 @@ footer .links{display:flex;gap:18px;font-weight:600}
 
 <footer><div class="wrap">
   <div><b style="color:#fff;font-size:16px">Brian Morel · Credit &amp; Funding</b><p style="margin-top:10px;max-width:70ch">Individual results vary and depend on the accuracy and age of items on your report. No specific score or outcome is guaranteed. Brian Morel is not a law firm and does not provide legal advice. You have the right to dispute inaccurate information on your credit report directly with the credit bureaus at no cost.</p></div>
-  <div class="links"><a href="../funding/">Business funding</a><a href="../partners/">Referral partners</a><a href="../giveaway/" data-show-if="giveaway.live">Giveaway</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../sms-terms/">SMS Terms</a><a href="https://instagram.com/ceoteddy_" target="_blank" rel="noopener">@ceoteddy_</a></div>
+  <div class="links"><a href="../funding/">Business funding</a><a href="../partners/">Referral partners</a><a href="../giveaway/" data-show-if="giveaway.live">Giveaway</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../sms-terms/">SMS Terms</a><a href="#" data-client-portal>Client login</a><a href="https://instagram.com/ceoteddy_" target="_blank" rel="noopener">@ceoteddy_</a></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -413,7 +415,8 @@ document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=
 </style>
 <div id="vsw" role="navigation" aria-label="Website versions"><span>Version</span><a href="../version-a/?v=3" data-v="a">A</a><a href="../version-b/?v=3" data-v="b">B</a><a href="../version-c/?v=3" data-v="c">C</a><a class="all" href="../?v=3">All</a></div>
 <script>(function(){var m=location.pathname.match(/\/version-([abc])\//);if(!m)return;var n=document.getElementById('vsw');n.style.display='flex';n.querySelector('[data-v="'+m[1]+'"]').classList.add('on');})();</script>
-<script src="../assets/site-config.js?v=4"></script>
-<script src="../assets/lead.js?v=4"></script>
+<script src="../assets/site-config.js?v=5"></script>
+<script src="../assets/lead.js?v=5"></script>
+<script src="../assets/site-extras.js?v=5"></script>
 </body>
 </html>

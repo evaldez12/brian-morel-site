@@ -6,7 +6,9 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/sitemap.xml", "/robots.txt"]
   },
+  // Flip to "true" at launch: search engines get allowed in and pointed to the sitemap.
+  "vars": { "SITE_LIVE": "false" },
   "observability": { "enabled": true }
 }
