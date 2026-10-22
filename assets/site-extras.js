@@ -7,7 +7,7 @@
   2. Client login     Links marked data-client-portal open Brian's Credit Repair Cloud portal.
   3. Mobile bar       Call / Text / Book bar pinned to the bottom on phones (main site only).
   4. Analytics        Cloudflare Web Analytics, free and cookie-free. Off until a token is set.
-  5. Google details   Business details Google can read (schema.org), main site only.
+  (Business details for Google and AI assistants live as JSON-LD in each page's <head>, so crawlers that skip JavaScript still read them.)
 
   No GoHighLevel needed for any of these.
 */
@@ -120,31 +120,6 @@
     document.head.appendChild(s);
   }
 
-  // ---------- 5. Business details for Google ----------
-  function schema() {
-    if (!MAIN) return;
-    var desc = document.querySelector('meta[name="description"]');
-    var areas = CFG.serviceArea && CFG.serviceArea.length ? CFG.serviceArea : ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island'];
-    var data = {
-      '@context': 'https://schema.org',
-      '@type': 'FinancialService',
-      name: CFG.legalName || CFG.brandName || 'Brian Morel Credit & Funding',
-      description: desc ? desc.getAttribute('content') : 'Credit repair and funding strategy in New York City.',
-      url: location.origin + '/',
-      founder: { '@type': 'Person', name: CFG.ownerName || 'Brian Morel' },
-      areaServed: areas.map(function (n) { return { '@type': 'AdministrativeArea', name: n + ', New York' }; }),
-      knowsAbout: ['Credit repair', 'Credit reports', 'Business funding', 'Personal funding', 'Tax preparation'],
-      sameAs: CFG.instagram ? [CFG.instagram] : []
-    };
-    if (CFG.phone) data.telephone = CFG.phone;
-    if (CFG.email) data.email = CFG.email;
-    if (CFG.bookingEmbedUrl) data.potentialAction = { '@type': 'ReserveAction', target: CFG.bookingEmbedUrl, name: 'Book a free credit review' };
-    var s = document.createElement('script');
-    s.type = 'application/ld+json';
-    s.textContent = JSON.stringify(data);
-    document.head.appendChild(s);
-  }
-
-  function init() { results(); portal(); mobileBar(); analytics(); schema(); }
+  function init() { results(); portal(); mobileBar(); analytics(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

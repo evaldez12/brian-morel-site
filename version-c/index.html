@@ -177,6 +177,155 @@ footer .links{display:flex;gap:18px;font-weight:600;flex-wrap:wrap;row-gap:10px}
 .rv{opacity:0;transform:translateY(36px)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
+<!-- Business details for Google and AI assistants. Server-sent on purpose (AI crawlers skip JavaScript). At launch: swap the preview domain, add telephone/email/legal name, keep every fact matching the page. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#website",
+   "url": "https://brian-morel-site.bizallies.workers.dev/",
+   "name": "Brian Morel Credit & Funding",
+   "inLanguage": "en-US",
+   "publisher": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#founder",
+   "name": "Brian Morel",
+   "jobTitle": "Credit repair and funding consultant",
+   "worksFor": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   },
+   "sameAs": [
+    "https://instagram.com/ceoteddy_"
+   ]
+  },
+  {
+   "@type": "FinancialService",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#business",
+   "name": "Brian Morel Credit & Funding",
+   "url": "https://brian-morel-site.bizallies.workers.dev/",
+   "description": "Brian Morel removes inaccurate negative items from credit reports, builds a plan to raise your score, and positions you for higher limits, personal funding, and business capital. Free 20-minute consultation.",
+   "founder": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#founder"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "New York",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "New York City"
+   },
+   "knowsAbout": [
+    "Credit repair",
+    "Credit reports",
+    "Credit building",
+    "Personal funding",
+    "Business funding"
+   ],
+   "sameAs": [
+    "https://instagram.com/ceoteddy_"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Credit and funding services",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "name": "Free credit consultation",
+      "description": "A 20-minute call reviewing all three credit bureaus, what's holding your score back, and your goals.",
+      "price": "0",
+      "priceCurrency": "USD",
+      "itemOffered": {
+       "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-consultation"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-repair"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-rebuild"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-funding"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-consultation",
+   "name": "Free credit consultation",
+   "serviceType": "Credit consultation",
+   "provider": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "New York City"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-repair",
+   "name": "Credit repair",
+   "serviceType": "Credit repair",
+   "description": "Inaccurate, unverifiable, and outdated items such as collections, charge-offs, late payments, and inquiries are challenged with the credit bureaus and creditors.",
+   "provider": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "New York City"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-rebuild",
+   "name": "Credit rebuilding plan",
+   "serviceType": "Credit building",
+   "description": "A written plan for adding positive history: the right cards, utilization, payment timing, and when to request limit increases.",
+   "provider": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "New York City"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-funding",
+   "name": "Personal and business funding strategy",
+   "serviceType": "Funding consulting",
+   "description": "A roadmap for higher personal limits, personal funding, and business capital once your profile is ready.",
+   "provider": {
+    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "New York City"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body data-giveaway-pill data-main-site>
 <nav><div class="bar">
@@ -417,6 +566,6 @@ document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=
 <script>(function(){var m=location.pathname.match(/\/version-([abc])\//);if(!m)return;var n=document.getElementById('vsw');n.style.display='flex';n.querySelector('[data-v="'+m[1]+'"]').classList.add('on');})();</script>
 <script src="../assets/site-config.js?v=5"></script>
 <script src="../assets/lead.js?v=5"></script>
-<script src="../assets/site-extras.js?v=5"></script>
+<script src="../assets/site-extras.js?v=6"></script>
 </body>
 </html>
