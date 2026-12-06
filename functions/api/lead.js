@@ -13,10 +13,17 @@
     META_CAPI_TOKEN    Optional: Conversions API access token
     META_API_VERSION   Optional: Graph API version, default v23.0
     TURNSTILE_SECRET   Optional: Cloudflare Turnstile secret, if the site key is set
+    CRC_API_KEY        Optional: Credit Repair Cloud API key   } both set = each lead is also
+    CRC_SECRET_KEY     Optional: Credit Repair Cloud secret key } added to CRC as a "Lead"
+                       (CRC: My Company > API & Automations; not available on CRC's Personal plan)
+    CRC_FORMS          Optional: which forms go to CRC, comma list. Default "consultation,funding"
+                       (giveaway entries and partner applications stay out of CRC)
+    CRC_LEAD_TYPE      Optional: CRC status for new website leads. Default "Lead"
     LEADS              Optional KV namespace binding: keeps a backup copy of every lead
 
-  A lead is never silently dropped: if GoHighLevel can't be reached and there is no KV
-  backup, the visitor gets an error and is asked to call or text instead.
+  A lead is never silently dropped: if neither GoHighLevel nor Credit Repair Cloud accepts it
+  and there is no KV backup, the visitor gets an error and is asked to call or text instead.
+  Only contact details and the form answers go to CRC: never SSNs, birth dates or reports.
 */
 
 const GHL_API = 'https://services.leadconnectorhq.com';
@@ -105,6 +112,55 @@ async function sendToGHL(env, lead) {
   return null;
 }
 
+const CRC_API = 'https://app.creditrepaircloud.com/api/lead/insertRecord';
+
+function xmlEscape(v) {
+  return String(v || '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+}
+
+// CRC wants mobile numbers as (999) 999-9999.
+function crcPhone(phone) {
+  const d = String(phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : '';
+}
+
+async function sendToCRC(env, lead) {
+  if (!env.CRC_API_KEY || !env.CRC_SECRET_KEY) return null;
+  const forms = String(env.CRC_FORMS || 'consultation,funding').split(',').map((f) => f.trim());
+  if (!forms.includes(lead.form)) return null;
+  let first = lead.fields.first || '';
+  let last = lead.fields.last || '';
+  if (!first && lead.fields.name) {
+    const parts = lead.fields.name.split(/\s+/);
+    first = parts.shift();
+    last = last || parts.join(' ');
+  }
+  const tags = {
+    type: env.CRC_LEAD_TYPE || 'Lead',
+    firstname: first || 'Website',
+    lastname: last || 'Lead', // CRC requires a last name
+    email: lead.email,
+    phone_mobile: crcPhone(lead.phone),
+    memo: buildNote(lead).slice(0, 2000),
+    client_portal_access: 'off', // portal access is turned on by Brian once someone signs up
+  };
+  const xml = '<crcloud><lead>'
+    + Object.entries(tags).filter(([, v]) => v).map(([k, v]) => `<${k}>${xmlEscape(v)}</${k}>`).join('')
+    + '</lead></crcloud>';
+  const url = `${CRC_API}?apiauthkey=${encodeURIComponent(env.CRC_API_KEY)}&secretkey=${encodeURIComponent(env.CRC_SECRET_KEY)}`;
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ xmlData: xml }).toString(),
+  });
+  const text = await r.text();
+  // CRC answers in XML; its error codes are 44xx (see app.creditrepaircloud.com/webapi/error-messages).
+  if (!r.ok || /<error|errorcode|\b44\d\d\b|<success>\s*false/i.test(text)) {
+    throw new Error(`Credit Repair Cloud insert failed: ${r.status} ${text.slice(0, 300)}`);
+  }
+  return 'crc';
+}
+
 async function sendToMeta(env, lead, request) {
   if (!env.META_PIXEL_ID || !env.META_CAPI_TOKEN) return;
   const user = {
@@ -174,9 +230,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
     catch (e) { console.error('KV backup failed', e); }
   }
 
-  let delivered = null;
-  try { delivered = await sendToGHL(env, lead); }
-  catch (e) { console.error(e); }
+  // GoHighLevel and Credit Repair Cloud run side by side; either one taking the lead is enough.
+  const results = await Promise.allSettled([sendToGHL(env, lead), sendToCRC(env, lead)]);
+  results.forEach((r) => { if (r.status === 'rejected') console.error(r.reason); });
+  const delivered = results.filter((r) => r.status === 'fulfilled' && r.value).map((r) => r.value).join('+') || null;
 
   if (!delivered && !backedUp) {
     console.error('LEAD NOT DELIVERED', JSON.stringify(lead));

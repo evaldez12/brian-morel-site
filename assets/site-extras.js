@@ -4,7 +4,9 @@
   1. Results gate     Anything marked data-result shows in preview. At launch it hides until
                       resultsApproved is true (proof + a signed release for every result shown).
                       Elements marked data-results-note get a "results vary" line.
-  2. Client login     Links marked data-client-portal open Brian's Credit Repair Cloud portal.
+  2. Client login     Links marked data-client-portal open the Client Center page (/client-center/),
+                      which links to Brian's Credit Repair Cloud portal and the clients' score app.
+                      At launch, anything without a link set in site-config.js hides itself.
   3. Mobile bar       Call / Text / Book bar pinned to the bottom on phones (main site only).
   4. Analytics        Cloudflare Web Analytics, free and cookie-free. Off until a token is set.
   (Business details for Google and AI assistants live as JSON-LD in each page's <head>, so crawlers that skip JavaScript still read them.)
@@ -46,18 +48,69 @@
     });
   }
 
-  // ---------- 2. Client login ----------
+  // ---------- 2. Client login + Client Center ----------
+  var me = document.currentScript || document.querySelector('script[src*="site-extras.js"]');
+  var BASE = me ? me.src.replace(/assets\/site-extras\.js.*$/, '') : '/';
+  var MON = CFG.creditMonitoring || {};
+
+  function openLink(a, url, previewMsg) {
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return true; }
+    if (PREVIEW) {
+      a.href = '#';
+      a.addEventListener('click', function (e) { e.preventDefault(); toast(previewMsg); });
+      return true;
+    }
+    return false;
+  }
+
   function portal() {
+    // "Client login" links in the nav and footer go to the Client Center.
+    var hasAny = !!(CFG.clientPortalUrl || MON.loginUrl);
     var links = document.querySelectorAll('[data-client-portal]');
-    if (!links.length) return;
-    addCss('.bm-navr{display:flex;align-items:center;gap:18px}.bm-login{font-size:13px;font-weight:600;letter-spacing:.01em;opacity:.8;white-space:nowrap;text-decoration:none;color:inherit;transition:opacity .2s}.bm-login:hover{opacity:1}@media(max-width:640px){.bm-navr .bm-login{display:none}}');
+    if (links.length) addCss('.bm-navr{display:flex;align-items:center;gap:18px}.bm-login{font-size:13px;font-weight:600;letter-spacing:.01em;opacity:.8;white-space:nowrap;text-decoration:none;color:inherit;transition:opacity .2s}.bm-login:hover{opacity:1}@media(max-width:640px){.bm-navr .bm-login{display:none}}');
     links.forEach(function (a) {
-      if (CFG.clientPortalUrl) { a.href = CFG.clientPortalUrl; a.target = '_blank'; a.rel = 'noopener'; }
-      else if (PREVIEW) {
-        a.href = '#';
-        a.addEventListener('click', function (e) { e.preventDefault(); toast('Client login opens Brian’s secure client portal, where clients track their progress. The link gets added at launch.'); });
-      } else { a.remove(); }
+      if (hasAny || PREVIEW) a.href = BASE + 'client-center/';
+      else a.remove();
     });
+    if (!body.hasAttribute('data-client-center')) return;
+
+    // Client Center page
+    var name = MON.name || (PREVIEW ? 'Your score app' : 'Your credit scores');
+    document.querySelectorAll('[data-cc-monitor-name]').forEach(function (el) { el.textContent = name; });
+    var portalCard = document.querySelector('[data-cc-portal]');
+    var monCard = document.querySelector('[data-cc-monitor]');
+
+    var loginBtn = document.querySelector('[data-cc-portal-login]');
+    if (loginBtn && !openLink(loginBtn, CFG.clientPortalUrl, 'This opens Brian’s Credit Repair Cloud client portal. The link gets added at launch.') && portalCard) portalCard.remove();
+
+    var monBtn = document.querySelector('[data-cc-monitor-login]');
+    if (monBtn) {
+      if (MON.name) monBtn.textContent = 'Log in to ' + MON.name;
+      if (!openLink(monBtn, MON.loginUrl, 'This opens the credit monitoring app clients use (IdentityIQ or another). The link gets added at launch.') && monCard) monCard.remove();
+    }
+    var signup = document.querySelector('[data-cc-monitor-signup]');
+    if (signup && !openLink(signup, MON.signupUrl, 'This is Brian’s sign-up (referral) link for the monitoring app. Added at launch.')) {
+      var row = document.querySelector('[data-cc-signup-row]'); if (row) row.remove();
+    }
+    if (MON.earnsReferralFee === false) document.querySelectorAll('[data-cc-fee-note]').forEach(function (el) { el.remove(); });
+
+    // Text button uses the business number; hides if there isn't one.
+    document.querySelectorAll('[data-cc-sms]').forEach(function (a) {
+      if (CFG.phone) a.href = 'sms:' + CFG.phone; else a.hidden = true;
+    });
+    var help = document.querySelector('.cc-help');
+    if (help && !CFG.phone && !CFG.email) {
+      var btns = help.querySelector('.cc-help-btns'); if (btns) btns.remove();
+      if (PREVIEW) { var p = help.querySelector('p'); if (p) p.textContent += ' (Call, Text and Email buttons appear once Brian’s phone and email are added.)'; }
+    }
+
+    // Both cards gone (nothing set at launch): show a short note instead of an empty page.
+    var grid = document.querySelector('.cc-grid');
+    if (grid && grid.children.length === 1) { grid.classList.remove('g2'); grid.style.maxWidth = '640px'; }
+    if (grid && !grid.children.length) {
+      grid.classList.remove('g2');
+      grid.innerHTML = '<div class="card cc-soon"><h3>Client logins are coming soon</h3><p>For now, call or text Brian for an update on your file.</p></div>';
+    }
   }
 
   // ---------- 3. Mobile call / text / book bar ----------

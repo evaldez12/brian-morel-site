@@ -18,7 +18,13 @@ window.SITE_CONFIG = {
   smsProgramName: '',       // e.g. 'Morel Credit & Funding Client Updates'
   effectiveDate: '',        // date the legal pages take effect, e.g. 'January 5, 2027'
 
-  clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (the "Client login" button)
+  clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (Website Tools > Login Options)
+  creditMonitoring: {       // the score app clients use (IdentityIQ today; Brian may switch). Shown on /client-center/
+    name: '',               // e.g. 'IdentityIQ'
+    loginUrl: '',           // where clients log in to see their scores, e.g. 'https://member.identityiq.com/'
+    signupUrl: '',          // Brian's referral link for new clients
+    earnsReferralFee: true  // true = shows the "may earn a referral fee" note under the sign-up link (FTC rule)
+  },
   cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
   resultsApproved: false,   // set true ONLY when every result and quote on the page has proof and a signed release.
                             // While false, results show in preview but hide automatically once previewMode is false.
