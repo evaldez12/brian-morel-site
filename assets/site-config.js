@@ -7,29 +7,30 @@
 */
 window.SITE_CONFIG = {
   previewMode: true,        // true = forms don't send anything (concept preview). Set to false at launch.
-  brandName: 'Brian Morel Credit & Funding',
-  legalName: '',            // e.g. 'Morel Credit & Funding LLC' once the LLC is formed
+  brandName: 'Prestigious Enterprise Corp',
+  legalName: 'Prestigious Enterprise Corp', // Pennsylvania corporation (confirm exact name on the PA filing)
   ownerName: 'Brian Morel',
-  mailingAddress: '',       // Bizee virtual address or office address, used on legal pages
-  phone: '',                // E.164 for links, e.g. '+12125550100'
-  phoneDisplay: '',         // e.g. '(212) 555-0100'
-  email: '',                // e.g. 'brian@yourdomain.com' (free via Cloudflare Email Routing)
+  mailingAddress: '502 W 7th St, Suite 100, Erie, PA 16502',       // Bizee virtual address or office address, used on legal pages
+  phone: '+19299441265',                // E.164 for links, e.g. '+12125550100'
+  phoneDisplay: '(929) 944-1265',         // e.g. '(212) 555-0100'
+  email: 'info@prestigiousentcorp.com',                // e.g. 'brian@yourdomain.com' (free via Cloudflare Email Routing)
   instagram: 'https://instagram.com/ceoteddy_',
   smsProgramName: '',       // e.g. 'Morel Credit & Funding Client Updates'
   effectiveDate: '',        // date the legal pages take effect, e.g. 'January 5, 2027'
 
   clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (Website Tools > Login Options)
   creditMonitoring: {       // the score app clients use (IdentityIQ today; Brian may switch). Shown on /client-center/
-    name: '',               // e.g. 'IdentityIQ'
-    loginUrl: '',           // where clients log in to see their scores, e.g. 'https://member.identityiq.com/'
+    name: 'MyFreeScoreNow',
+    loginUrl: 'https://member.myfreescorenow.com/login',
     signupUrl: '',          // Brian's referral link for new clients
     earnsReferralFee: true  // true = shows the "may earn a referral fee" note under the sign-up link (FTC rule)
   },
   cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
   resultsApproved: false,   // set true ONLY when every result and quote on the page has proof and a signed release.
                             // While false, results show in preview but hide automatically once previewMode is false.
-  serviceArea: ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island'], // used in the business details Google reads
+  serviceArea: ['United States'], // used in the business details Google reads
   mobileBar: true,          // Call / Text / Book bar on phones
+  smsOptIn: false,          // text-message consent box on forms. Off: carriers don't allow automated texts for credit repair. Turn on only if GoHighLevel confirms texting in writing
 
   bookingEmbedUrl: '',      // GoHighLevel calendar link, shown on the thank-you page
   metaPixelId: '',          // Meta Pixel ID; leave blank until the ad account exists
@@ -37,7 +38,7 @@ window.SITE_CONFIG = {
 
   fundingFeeTerms: '',      // e.g. 'X% of approved funding, due only after you are funded'
   giveaway: {
-    live: true,             // shows the giveaway pop-up and footer link on the main site. false when no giveaway is running
+    live: false,             // shows the giveaway pop-up and footer link on the main site. false when no giveaway is running
     startDate: '',          // e.g. 'January 6, 2027'
     endDate: '',            // e.g. 'January 19, 2027'
     endDateISO: '',         // e.g. '2027-01-19T23:59:00-05:00', drives the countdown

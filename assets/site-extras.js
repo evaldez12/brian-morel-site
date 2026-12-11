@@ -173,6 +173,16 @@
     document.head.appendChild(s);
   }
 
-  function init() { results(); portal(); mobileBar(); analytics(); }
+  // ---------- 5. Text-message consent box ----------
+  // Hidden unless smsOptIn is true (phone carriers don't allow automated texts for credit repair).
+  function smsBox() {
+    if (CFG.smsOptIn) return;
+    document.querySelectorAll('input[name="sms_consent"]').forEach(function (box) {
+      var wrap = box.closest('label') || box.parentElement;
+      if (wrap) wrap.remove();
+    });
+  }
+
+  function init() { results(); portal(); mobileBar(); analytics(); smsBox(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
