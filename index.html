@@ -538,14 +538,14 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 
 /* loader safety net */
-setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedStyle(l).display!=='none'){ l.style.display='none'; document.body.classList.remove('locked'); } },4000);
+setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedStyle(l).display!=='none'){ l.style.display='none'; document.body.classList.remove('locked'); } },2500);
 /* ---------- Loader ---------- */
 (function(){
   const o={v:530},n=document.getElementById('loadNum');
   gsap.timeline({onComplete(){document.body.classList.remove('locked');}})
-    .to(o,{v:720,duration:reduce?0:1.4,ease:'power3.inOut',onUpdate(){const s=String(Math.round(o.v));n.innerHTML=s[0]+'<span>'+s.slice(1)+'</span>';}})
-    .to('#loader',{yPercent:-100,duration:.8,ease:'power4.inOut'},'+=.2').set('#loader',{display:'none'})
-    .from('.hero .inner > *',{opacity:0,y:30,stagger:.1,duration:.8,ease:'power3.out'},'-=.4');
+    .to(o,{v:720,duration:reduce?0:.6,ease:'power2.out',onUpdate(){const s=String(Math.round(o.v));n.innerHTML=s[0]+'<span>'+s.slice(1)+'</span>';}})
+    .to('#loader',{yPercent:-100,duration:reduce?0:.45,ease:'power3.inOut'}).set('#loader',{display:'none'})
+    .from('.hero .inner > *',{opacity:0,y:20,stagger:.06,duration:.5,ease:'power3.out'},'-=.3');
 })();
 
 /* ---------- Pinned hero: score scrubs with scroll ---------- */
