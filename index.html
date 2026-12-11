@@ -8,7 +8,8 @@
 <meta name="description" content="Prestigious Enterprise, founded by Brian Morel, challenges inaccurate negative items on your credit and rebuilds your profile, so you're ready to apply for the car, apartment, or home you want. Serving clients across the U.S. Book a free consultation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -195,6 +196,8 @@ footer .links a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
 html{overflow-x:clip}
 .anim .rv{opacity:0;transform:translateY(40px)}
+/* keep everything below the hero invisible until the scroll pin adds its spacing (stops a layout jump; it is under the intro screen anyway) */
+.anim:not(.pinned) main > .hero ~ *,.anim:not(.pinned) footer{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.anim .rv{opacity:1;transform:none}}
 </style>
 <!-- Business details for Google and AI assistants. Server-sent on purpose (AI crawlers skip JavaScript). At launch: swap the preview domain, add telephone/email/legal name, keep every fact matching the page. -->
@@ -555,6 +558,7 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
   tl.to(o,{v:720,ease:'none',duration:1,onUpdate(){const v=Math.round(o.v);n.textContent=v;r.textContent=rating(v);r.style.color=v>=700?'#1FE066':v>=650?'#ffb340':'#ff4d4d';ring.style.strokeDashoffset=100-((v-300)/550)*100;}},0)
     .to('.del.d1',{opacity:1,x:20,duration:.1},.15).to('.del.d2',{opacity:1,x:-20,duration:.1},.35).to('.del.d3',{opacity:1,x:20,duration:.1},.55).to('.del.d4',{opacity:1,x:-20,duration:.1},.72)
     .to('#after',{opacity:1,duration:.15},.85).to('.hint',{opacity:0,duration:.1},.1);
+  document.documentElement.classList.add('pinned');
 })();
 
 /* ---------- Horizontal rounds ---------- */
