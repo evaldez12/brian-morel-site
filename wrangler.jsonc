@@ -6,6 +6,7 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/sitemap.xml", "/robots.txt"]
   },
   // Flip to "true" at launch: search engines get allowed in and pointed to the sitemap.
