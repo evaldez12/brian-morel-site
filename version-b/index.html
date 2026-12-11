@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prestigious Enterprise | From Denied to Approved</title>
-<meta name="description" content="Prestigious Enterprise, founded by Brian Morel, challenges inaccurate negative items on your credit, rebuilds your profile, and gets you ready for higher limits and funding. Serving clients across the U.S. Book a free consultation.">
+<meta name="description" content="Prestigious Enterprise, founded by Brian Morel, challenges inaccurate negative items on your credit and rebuilds your profile, so you're ready to apply for the car, apartment, or home you want. Serving clients across the U.S. Book a free consultation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -142,25 +142,8 @@ section{position:relative;z-index:2;padding:clamp(70px,9vw,120px) 0}
 .story .chart path{fill:none;stroke:var(--green);stroke-width:3}
 @media(max-width:900px){.wall{grid-template-columns:1fr;max-width:380px;margin-inline:auto}}
 
-/* Cards 3D */
-.fund{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.flip{perspective:1400px;height:280px;display:grid;place-items:center}
-.cardx{width:min(420px,92%);height:250px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.cardx .f,.cardx .b{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
-.cardx .f{background:linear-gradient(135deg,#1FE066,#0a7a33);color:#041007}
-.cardx .b{background:linear-gradient(135deg,#1b1f1c,#000);transform:rotateY(180deg)}
-.cardx .lim{font-family:var(--display);font-size:54px;line-height:.9}
-.cardx .lim small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:4px}
-.cardx .no{font-family:var(--display);font-size:22px;letter-spacing:.2em;opacity:.85}
-.cardx .chip{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f1dd8f,#b48a26)}
-.fund ul{list-style:none;margin-top:26px;display:grid;gap:12px}
-.fund li{display:flex;gap:14px;font-size:16px;color:var(--muted)}
-.fund li b{color:#fff}
-.fund li::before{content:"→";color:var(--green);font-weight:700}
-@media(max-width:900px){.fund{grid-template-columns:1fr}}
-
 /* About */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about{display:grid;grid-template-columns:1fr;gap:60px;align-items:center;max-width:860px} /* back to 1fr 1fr when the portrait goes in */
 .pic{aspect-ratio:4/5;background:#111;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px;letter-spacing:.2em;text-transform:uppercase;position:relative;overflow:hidden}
 .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#070807)}
 .pic .tag{position:absolute;bottom:22px;left:22px;z-index:2;font-size:22px;font-weight:700;color:#fff;letter-spacing:0;text-transform:none}
@@ -220,7 +203,7 @@ html{overflow-x:clip}
    "@type": "Person",
    "@id": "https://brian-morel-site.bizallies.workers.dev/#founder",
    "name": "Brian Morel",
-   "jobTitle": "Credit repair and funding consultant",
+   "jobTitle": "Credit repair consultant",
    "worksFor": {
     "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
    },
@@ -234,7 +217,7 @@ html{overflow-x:clip}
    "name": "Prestigious Enterprise Corp",
    "legalName": "Prestigious Enterprise Corp",
    "url": "https://brian-morel-site.bizallies.workers.dev/",
-   "description": "Prestigious Enterprise, founded by Brian Morel, challenges inaccurate negative items on credit reports, builds a plan to raise your score, and positions you for higher limits, personal funding, and business capital. Free 20-minute consultation.",
+   "description": "Prestigious Enterprise, founded by Brian Morel, challenges inaccurate negative items on credit reports, builds a plan to raise your score, and gets you ready to apply for a car, apartment, or home. Free 20-minute consultation.",
    "founder": {
     "@id": "https://brian-morel-site.bizallies.workers.dev/#founder"
    },
@@ -251,16 +234,14 @@ html{overflow-x:clip}
    "knowsAbout": [
     "Credit repair",
     "Credit reports",
-    "Credit building",
-    "Personal funding",
-    "Business funding"
+    "Credit building"
    ],
    "sameAs": [
     "https://instagram.com/ceoteddy_"
    ],
    "hasOfferCatalog": {
     "@type": "OfferCatalog",
-    "name": "Credit and funding services",
+    "name": "Credit repair services",
     "itemListElement": [
      {
       "@type": "Offer",
@@ -283,12 +264,6 @@ html{overflow-x:clip}
       "itemOffered": {
        "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-rebuild"
       }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-funding"
-      }
      }
     ]
    }
@@ -302,9 +277,9 @@ html{overflow-x:clip}
     "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
    },
    "areaServed": {
-      "@type": "Country",
-      "name": "United States"
-     }
+    "@type": "Country",
+    "name": "United States"
+   }
   },
   {
    "@type": "Service",
@@ -316,9 +291,9 @@ html{overflow-x:clip}
     "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
    },
    "areaServed": {
-      "@type": "Country",
-      "name": "United States"
-     }
+    "@type": "Country",
+    "name": "United States"
+   }
   },
   {
    "@type": "Service",
@@ -330,23 +305,9 @@ html{overflow-x:clip}
     "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
    },
    "areaServed": {
-      "@type": "Country",
-      "name": "United States"
-     }
-  },
-  {
-   "@type": "Service",
-   "@id": "https://brian-morel-site.bizallies.workers.dev/#svc-funding",
-   "name": "Personal and business funding strategy",
-   "serviceType": "Funding consulting",
-   "description": "A roadmap for higher personal limits, personal funding, and business capital once your profile is ready.",
-   "provider": {
-    "@id": "https://brian-morel-site.bizallies.workers.dev/#business"
-   },
-   "areaServed": {
-      "@type": "Country",
-      "name": "United States"
-     }
+    "@type": "Country",
+    "name": "United States"
+   }
   }
  ]
 }
@@ -357,7 +318,7 @@ html{overflow-x:clip}
 <canvas id="bg"></canvas>
 <div class="tint" id="tintR"></div><div class="tint g" id="tintG"></div>
 
-<nav><div class="wrap"><a href="#top" class="brand">PRESTIGIOUS ENTERPRISE<small>CREDIT & FUNDING</small></a><span class="bm-navr"><a href="#" class="bm-login" data-client-portal>Client login</a><a href="#book" class="btn">Book a free call</a></span></div></nav>
+<nav><div class="wrap"><a href="#top" class="brand">PRESTIGIOUS ENTERPRISE<small>CREDIT REPAIR</small></a><span class="bm-navr"><a href="#" class="bm-login" data-client-portal>Client login</a><a href="#book" class="btn">Book a free call</a></span></div></nav>
 
 <section class="hero" id="top">
   <div class="del d1"><s>Midland collection</s><em>DELETED</em></div>
@@ -380,7 +341,7 @@ html{overflow-x:clip}
 </section>
 
 <div class="tick" data-result><div class="t" id="tick">
-  <span>25 negatives deleted ★</span><span>+168 pts in one round ★</span><span>530 → 720 in 3 months ★</span><span>700+ club ★</span><span>Results don't lie ★</span><span>Personal & business funding ★</span>
+  <span>25 negatives deleted ★</span><span>+168 pts in one round ★</span><span>530 → 720 in 3 months ★</span><span>700+ club ★</span><span>Results don't lie ★</span><span>Credit rebuilding plans ★</span>
 </div></div>
 
 <!-- ROUNDS -->
@@ -403,9 +364,9 @@ html{overflow-x:clip}
         <div class="mini">700+</div>
       </div>
       <div class="panel hot">
-        <div><div class="num">03</div><h3 class="disp">The game plan:<br>get funded</h3><p>A written roadmap for higher limits, personal funding, or business capital. You know exactly what to apply for and when.</p></div>
-        <div class="meta"><span>Your roadmap</span><span>Limits · funding</span></div>
-        <div class="mini">$50K</div>
+        <div><div class="num">03</div><h3 class="disp">The finish:<br>ready to apply</h3><p>A written plan for what to apply for and when, whether it's a car, an apartment, or a home. You walk in knowing where you stand.</p></div>
+        <div class="meta"><span>Your plan</span><span>Car · rent · home</span></div>
+        <div class="mini">Ready</div>
       </div>
     </div>
   </div>
@@ -443,33 +404,14 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<!-- FUNDING -->
-<section id="funding">
-  <div class="wrap fund">
-    <div class="flip rv"><div class="cardx" id="cardx">
-      <div class="f"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:.3em;font-weight:700">PERSONAL · APPROVED</span><span class="chip"></span></div><div><div class="lim"><small>New limit</small>$25,000</div><div class="no">•••• •••• •••• 4471</div></div></div>
-      <div class="b"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:.3em;font-weight:700;color:var(--green)">BUSINESS · APPROVED</span><span class="chip"></span></div><div><div class="lim"><small>Credit line</small>$50,000</div><div class="no">•••• •••• •••• 0921</div></div></div>
-    </div></div>
-    <div class="rv">
-      <h2 class="h2 disp"><span class="box">Clean credit</span><br><span class="box g">is a tool.</span></h2>
-      <p class="sub">Once the negatives are gone, your profile becomes leverage. The game plan shows you how to use it.</p>
-      <ul>
-        <li><div><b>Higher card limits.</b> Which banks, in what order, and when to ask for increases.</div></li>
-        <li><div><b>Personal funding.</b> Positioned so lenders say yes at better rates.</div></li>
-        <li><div><b>Business funding.</b> Build a fundable business profile without draining personal credit.</div></li>
-      </ul>
-      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a href="#book" class="btn g">Start with a free call</a><a href="../funding/" class="btn o">Business funding options</a></div>
-    </div>
-  </div>
-</section>
-
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap about">
-    <div class="pic rv">Portrait photo goes here<div class="tag">Brian Morel · Founder</div></div>
+    <!-- Portrait goes back here when Brian has one: <div class="pic rv"><img ...><div class="tag">Brian Morel · Founder</div></div> -->
     <div class="rv">
       <div class="kicker" style="font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)">Why Brian does this</div>
       <div class="quote disp">"I watched bad credit make life harder for people I love."</div>
+      <p style="color:var(--muted);font-size:15px;margin-top:-4px">Brian Morel, Founder</p>
       <p class="sub">Brian saw it up close, with his own family and friends. A higher car payment. A bigger deposit to move into a new place. A rental application turned down. A home that stayed out of reach. Bad credit costs people money and choices every month. That isn't fair, and he wanted to change it.</p>
       <p class="sub">That's why he got into this work. Brian works with every client directly: he reviews your reports himself, challenges the items that shouldn't be there, and shows you how to build from where you are.</p>
       <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a href="#book" class="btn g">Work with Brian</a><a href="https://instagram.com/ceoteddy_" target="_blank" rel="noopener" class="btn o">Instagram</a></div>
@@ -502,7 +444,7 @@ html{overflow-x:clip}
       <form id="leadForm" novalidate data-lead-form="consultation">
         <div class="f2"><div><label>First name</label><input name="first" required placeholder="First"></div><div><label>Last name</label><input name="last" required placeholder="Last"></div></div>
         <div class="f2"><div><label>Phone</label><input name="phone" type="tel" required placeholder="(555) 555-5555"></div><div><label>Email</label><input name="email" type="email" required placeholder="you@email.com"></div></div>
-        <div class="f2"><div><label>Current score</label><select name="score"><option>Under 500</option><option>500–579</option><option>580–649</option><option>650–699</option><option>700+</option><option>Not sure</option></select></div><div><label>Main goal</label><select name="goal"><option>Remove negatives</option><option>Buy a car</option><option>Buy a home</option><option>Higher card limits</option><option>Business funding</option><option>Personal funding</option></select></div></div>
+        <div class="f2"><div><label>Current score</label><select name="score"><option>Under 500</option><option>500–579</option><option>580–649</option><option>650–699</option><option>700+</option><option>Not sure</option></select></div><div><label>Main goal</label><select name="goal"><option>Remove negatives</option><option>Buy a car</option><option>Buy a home</option><option>Higher card limits</option><option>Rent an apartment</option></select></div></div>
         <div><label>Anything we should know?</label><textarea name="notes" rows="3" placeholder="Collections, late payments, a denial you just got..."></textarea></div>
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
           <label class="consent" style="text-transform:none;letter-spacing:0"><input type="checkbox" name="sms_consent" value="yes"><span>Text me about my request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to get help. See our <a href="../privacy/" style="color:inherit;text-decoration:underline">Privacy Policy</a> and <a href="../sms-terms/" style="color:inherit;text-decoration:underline">SMS Terms</a>.</span></label>
@@ -517,7 +459,7 @@ html{overflow-x:clip}
 
 <footer><div class="wrap">
   <div><b style="color:#fff;font-family:var(--display);font-size:22px;letter-spacing:.04em">PRESTIGIOUS ENTERPRISE</b><p style="margin-top:10px;max-width:70ch">Individual results vary and depend on the accuracy and age of items on your report. No specific score or outcome is guaranteed. Prestigious Enterprise Corp is not a law firm and does not provide legal advice. You have the right to dispute inaccurate information on your credit report directly with the credit bureaus at no cost.</p></div>
-  <div class="links"><a href="../funding/">Business funding</a><a href="../partners/">Referral partners</a><a href="../giveaway/" data-show-if="giveaway.live">Giveaway</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../sms-terms/">SMS Terms</a><a href="#" data-client-portal>Client login</a><a href="https://instagram.com/ceoteddy_" target="_blank" rel="noopener">@ceoteddy_</a></div>
+  <div class="links"><a href="../partners/">Referral partners</a><a href="../giveaway/" data-show-if="giveaway.live">Giveaway</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../sms-terms/">SMS Terms</a><a href="#" data-client-portal>Client login</a><a href="https://instagram.com/ceoteddy_" target="_blank" rel="noopener">@ceoteddy_</a></div>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -589,9 +531,6 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
 /* ---------- Reveals ---------- */
 ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.12,ease:'power3.out',overwrite:true})});
 ScrollTrigger.create({trigger:'#killList',start:'top 70%',once:true,onEnter(){[...document.querySelectorAll('#killList li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('gone');li.querySelector('b').textContent='Deleted';},400+i*350));}});
-ScrollTrigger.create({trigger:'#cardx',start:'top 70%',onEnter(){flip();}});
-let flipped=false; function flip(){flipped=!flipped;document.getElementById('cardx').style.transform=flipped?'rotateY(180deg)':'rotateY(0)';}
-document.getElementById('cardx').addEventListener('click',flip); setInterval(flip,5000);
 
 /* ---------- FAQ / form / ticker ---------- */
 document.querySelectorAll('.faq button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=q.classList.contains('open');document.querySelectorAll('.faq .q.open').forEach(x=>{x.classList.remove('open');x.querySelector('.a').style.maxHeight=null;});if(!o){q.classList.add('open');const a=q.querySelector('.a');a.style.maxHeight=a.scrollHeight+'px';}}));

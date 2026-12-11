@@ -1,19 +1,18 @@
 # Prestigious Enterprise Corp
 
-> Credit repair and funding strategy for clients across the United States, from Prestigious Enterprise Corp, founded by Brian Morel. Brian and his team challenge inaccurate negative items on credit reports, builds a plan to raise your score, and positions you for higher limits, personal funding, and business capital. Every client starts with a free 20-minute consultation.
+> Credit repair for clients across the United States, from Prestigious Enterprise Corp, founded by Brian Morel. Brian challenges inaccurate negative items on credit reports, builds a plan to raise your score, and gets you ready to apply for a car, apartment, or home. Every client starts with a free 20-minute consultation.
 
 ## Services
 
 - **Free consultation:** a 20-minute call reviewing all three credit bureaus (Equifax, TransUnion, Experian), what's holding your score back, and what you're trying to get approved for.
 - **Credit repair:** inaccurate, unverifiable, and outdated items such as collections, charge-offs, late payments, and inquiries are challenged with the credit bureaus and creditors.
 - **Credit rebuilding plan:** a written plan for adding positive history, including the right cards, utilization, payment timing, and when to request limit increases.
-- **Personal and business funding strategy:** a roadmap for higher personal limits, personal funding, and business capital once your profile is ready.
 
 ## How it works
 
 1. Free consultation to review your reports and goals.
 2. Rounds of challenges, usually 30 to 45 days each. Larger profiles often take two to three rounds.
-3. A rebuild plan and a funding game plan once negatives are addressed.
+3. A written plan for what to apply for and when: a car, an apartment, or a home.
 
 ## Important to know
 
@@ -24,7 +23,6 @@
 
 ## Links
 
-- [Business funding](/funding/)
 - [Referral partners](/partners/)
 - [Privacy policy](/privacy/)
 - [Terms](/terms/)

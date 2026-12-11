@@ -7,7 +7,7 @@
 import { onRequestPost } from './functions/api/lead.js';
 
 // Public pages listed in the sitemap. The thank-you page and the preview versions stay out.
-const PUBLIC_PAGES = ['/', '/funding/', '/giveaway/', '/giveaway/rules/', '/partners/', '/privacy/', '/terms/', '/sms-terms/'];
+const PUBLIC_PAGES = ['/', '/giveaway/', '/giveaway/rules/', '/partners/', '/privacy/', '/terms/', '/sms-terms/'];
 
 export default {
   async fetch(request, env, ctx) {
