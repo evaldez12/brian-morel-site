@@ -11,5 +11,13 @@
   },
   // Flip to "true" at launch: search engines get allowed in and pointed to the sitemap.
   "vars": { "SITE_LIVE": "false" },
+  // The Score Room domain (Cloudflare zone in this account). Both the bare domain and www serve the site.
+  "routes": [
+    { "pattern": "thescoreroom.com", "custom_domain": true },
+    { "pattern": "www.thescoreroom.com", "custom_domain": true }
+  ],
+  // Keep the old preview link (brian-morel-site.bizallies.workers.dev) working alongside the domain.
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": { "enabled": true }
 }
