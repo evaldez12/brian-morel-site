@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   phoneDisplay: '(929) 944-1265',         // e.g. '(212) 555-0100'
   email: 'info@prestigiousentcorp.com',                // e.g. 'brian@yourdomain.com' (free via Cloudflare Email Routing)
   instagram: 'https://instagram.com/ceoteddy_',
-  smsProgramName: '',       // e.g. 'Morel Credit & Funding Client Updates'
+  smsProgramName: 'The Score Room',
   effectiveDate: '',        // date the legal pages take effect, e.g. 'January 5, 2027'
 
   clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (Website Tools > Login Options)
@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
                             // While false, results show in preview but hide automatically once previewMode is false.
   serviceArea: ['United States'], // used in the business details Google reads
   mobileBar: true,          // Call / Text / Book bar on phones
-  smsOptIn: false,          // text-message consent box on forms. Off: carriers don't allow automated texts for credit repair. Turn on only if GoHighLevel confirms texting in writing
+  smsOptIn: true,           // text-message consent box on forms. ON for Brian's MANUAL texts from his own phone only (Ed, 2026-12-18). Never send automated/bulk texts from GoHighLevel: carriers don't allow them for credit repair
 
   bookingEmbedUrl: '',      // GoHighLevel calendar link, shown on the thank-you page
   metaPixelId: '',          // Meta Pixel ID; leave blank until the ad account exists
