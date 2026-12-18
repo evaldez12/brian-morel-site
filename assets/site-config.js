@@ -7,8 +7,8 @@
 */
 window.SITE_CONFIG = {
   previewMode: true,        // true = forms don't send anything (concept preview). Set to false at launch.
-  brandName: 'Prestigious Enterprise Corp',
-  legalName: 'Prestigious Enterprise Corp', // Pennsylvania corporation (confirm exact name on the PA filing)
+  brandName: 'The Score Room',
+  legalName: 'Prestigious Enterprise Corp', // PA business corporation, entity #13977447 (verified on file.dos.pa.gov 2026-12-17); brand is a DBA
   ownerName: 'Brian Morel',
   mailingAddress: '502 W 7th St, Suite 100, Erie, PA 16502',       // Bizee virtual address or office address, used on legal pages
   phone: '+19299441265',                // E.164 for links, e.g. '+12125550100'
