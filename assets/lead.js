@@ -183,7 +183,7 @@
     document.head.appendChild(css);
     var pill = document.createElement('div');
     pill.id = 'bmPill';
-    pill.innerHTML = '<span>\ud83c\udf81 <b>Giveaway:</b> win a free credit repair program</span><a class="go" href="' + BASE + 'giveaway/">Enter</a><button type="button" aria-label="Close">\u00d7</button>';
+    pill.innerHTML = '<span>\ud83c\udf81 <b>Giveaway:</b> win a gift card for your next big move</span><a class="go" href="' + BASE + 'giveaway/">Enter</a><button type="button" aria-label="Close">\u00d7</button>';
     pill.querySelector('button').onclick = function () { pill.remove(); try { sessionStorage.setItem('bm_pill_closed', '1'); } catch (e) {} };
     document.body.appendChild(pill);
     // sit above the preview version switcher when it's showing
