@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
   smsProgramName: 'The Score Room',
   effectiveDate: '',        // date the legal pages take effect, e.g. 'January 5, 2027'
 
-  clientPortalUrl: '',      // Brian's Credit Repair Cloud client portal link (Website Tools > Login Options)
+  clientPortalUrl: 'https://www.secureclientaccess.com/login', // Credit Repair Cloud client login (same page for every CRC company; clients sign in with the account Brian invites them to)
   creditMonitoring: {       // the score app clients use (IdentityIQ today; Brian may switch). Shown on /client-center/
     name: 'MyFreeScoreNow',
     loginUrl: 'https://member.myfreescorenow.com/login',
