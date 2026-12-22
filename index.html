@@ -342,10 +342,10 @@ html{overflow-x:clip}
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="del d1"><span>Equifax report</span><em>READ LINE BY LINE</em></div>
-  <div class="del d2"><span>Experian report</span><em>READ LINE BY LINE</em></div>
-  <div class="del d3"><span>TransUnion report</span><em>READ LINE BY LINE</em></div>
-  <div class="del d4"><span>Inaccurate items</span><em>CHALLENGED</em></div>
+  <div class="del d1"><span>Collection account</span><em>DISPUTED</em></div>
+  <div class="del d2"><span>Charge-off</span><em>DISPUTED</em></div>
+  <div class="del d3"><span>Late payment</span><em>DISPUTED</em></div>
+  <div class="del d4"><span>Hard inquiry</span><em>DISPUTED</em></div>
   <div class="inner">
     <div class="kicker">Scroll to see how it works</div>
     <div class="score-wrap">
@@ -398,7 +398,7 @@ html{overflow-x:clip}
 <section id="remove">
   <div class="wrap kill">
     <div class="rv">
-      <h2 class="h2 disp"><span class="box">What we</span><br><span class="box g">challenge.</span></h2>
+      <h2 class="h2 disp"><span class="box">What we</span><br><span class="box g">dispute.</span></h2>
       <p class="sub">Most people carry items that are inaccurate, past their reporting window, or can't be verified. We go after those first, hardest.</p>
     </div>
     <ul id="killList" class="rv">
@@ -419,7 +419,7 @@ html{overflow-x:clip}
     <div class="rv"><h2 class="h2 disp"><span class="box">The receipts.</span></h2><p class="sub">Straight from client reports. Names hidden, numbers real.</p></div>
     <div class="wall">
       <div class="story rv"><div class="bar"><i></i></div><div class="who">Client 01 · 3 bureaus · Mar 2026</div><svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 100 L60 95 L120 90 L180 60 L240 30 L300 10"/></svg><div><div class="big"><s>548</s>716<em>+168 pts</em></div><div class="cap"><span class="box">25 negatives deleted.</span> <span class="box">Results don't lie.</span></div></div></div>
-      <div class="story rv"><div class="bar"><i></i></div><div class="who">Client 02 · one round · May 2026</div><svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 100 L80 98 L150 70 L220 35 L300 15"/></svg><div><div class="big"><s>624</s>744<em>+120 pts</em></div><div class="cap"><span class="box g">700+ club after one round.</span></div></div></div>
+      <div class="story rv"><div class="bar"><i></i></div><div class="who">Client 02 · one round · May 2026</div><svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 100 L80 98 L150 70 L220 35 L300 15"/></svg><div><div class="big"><s>624</s>744<em>+120 pts</em></div><div class="cap"><span class="box g">Over 700 after one round.</span></div></div></div>
       <div class="story rv"><div class="bar"><i></i></div><div class="who">Client 03 · 3 months · May 2026</div><svg class="chart" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 105 L50 70 L100 80 L160 50 L220 50 L300 8"/></svg><div><div class="big"><s>530</s>720<em>+190 pts</em></div><div class="cap"><span class="box">"Thank you. Hit him up</span> <span class="box">for your credit repair."</span></div></div></div>
     </div>
     <p data-results-note></p>
@@ -555,7 +555,7 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
 /* ---------- Pinned hero: score scrubs with scroll ---------- */
 (function(){
   const n=document.getElementById('scoreN'), r=document.getElementById('scoreR'), ring=document.getElementById('ring'), o={v:0};
-  const steps=['Pull all 3 reports','Read every line','Challenge what\'s wrong','Track every response'];
+  const steps=['Pull all 3 reports','Read every line','Dispute what\'s wrong','Track every response'];
   ring.style.strokeDashoffset=100; document.getElementById('tintR').style.opacity=0;
   const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',pin:true,scrub:.6,onUpdate(st){progress=st.progress;document.getElementById('tintG').style.opacity=st.progress;}}});
   tl.to(o,{v:1,ease:'none',duration:1,onUpdate(){const i=Math.min(3,Math.floor(o.v*4));n.textContent='0'+(i+1);r.textContent=steps[i];ring.style.strokeDashoffset=100-o.v*100;}},0)
@@ -574,7 +574,7 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
 
 /* ---------- Reveals ---------- */
 ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.12,ease:'power3.out',overwrite:true})});
-ScrollTrigger.create({trigger:'#killList',start:'top 70%',once:true,onEnter(){[...document.querySelectorAll('#killList li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('checked');li.querySelector('b').textContent='Reviewed';},400+i*350));}});
+ScrollTrigger.create({trigger:'#killList',start:'top 70%',once:true,onEnter(){[...document.querySelectorAll('#killList li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('checked');li.querySelector('b').textContent='Disputed';},400+i*350));}});
 } /* end hasGsap */
 
 /* ---------- FAQ / form / ticker ---------- */

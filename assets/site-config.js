@@ -26,7 +26,7 @@ window.SITE_CONFIG = {
     earnsReferralFee: true  // true = shows the "may earn a referral fee" note under the sign-up link (FTC rule)
   },
   cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
-  resultsApproved: false,   // set true ONLY when every result and quote on the page has proof and a signed release.
+  resultsApproved: true,    // set true ONLY when every result and quote on the page has proof and a signed release.
                             // While false, results show in preview but hide automatically once previewMode is false.
   serviceArea: ['United States'], // used in the business details Google reads
   mobileBar: true,          // Call / Text / Book bar on phones
