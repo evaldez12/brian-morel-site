@@ -21,6 +21,8 @@ img{max-width:100%}
 .logo i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
 .logo span{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 @media(max-width:560px){.logo span{display:none}}
+.logo img{height:56px;width:auto;display:block}
+@media(max-width:560px){.logo img{height:46px}}
 main{flex:1}
 .foot{border-top:1px solid var(--line);padding:28px 0;margin-top:60px;font-size:13px;color:var(--muted)}
 .foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
