@@ -74,8 +74,9 @@ nav .btn{padding:12px 18px;font-size:12px;background:#fff;color:#000;white-space
 .hint i{width:1px;height:40px;background:linear-gradient(var(--green),transparent);display:block;animation:drop 1.4s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .del{position:absolute;font-size:13px;font-weight:700;background:#000;color:#fff;padding:8px 12px;opacity:0;white-space:nowrap;border:1px solid var(--line)}
-.del s{color:var(--red)}
+.del span{color:#fff}
 .del em{font-style:normal;color:var(--green);margin-left:8px}
+@media(max-width:700px){.score .r{letter-spacing:.12em;font-size:11px}}
 .del.d1{left:0;top:18%}.del.d2{right:0;top:30%}.del.d3{left:4%;bottom:22%}.del.d4{right:4%;bottom:14%}
 @media(max-width:700px){.del{display:none}}
 
@@ -130,6 +131,8 @@ section{position:relative;z-index:2;padding:clamp(70px,9vw,120px) 0}
 .kill li.gone{color:var(--muted)}
 .kill li b{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);padding:6px 10px;border:1px solid rgba(255,77,77,.4)}
 .kill li.gone b{color:var(--green);border-color:rgba(31,224,102,.5)}
+.kill li.checked b{color:var(--green);border-color:rgba(31,224,102,.5)}
+#tintR{display:none}
 @media(max-width:900px){.kill{grid-template-columns:1fr;gap:30px}}
 
 /* Proof wall */
@@ -331,7 +334,7 @@ html{overflow-x:clip}
 </head>
 <body class="locked" data-giveaway-pill data-main-site>
 <a class="skip" href="#main">Skip to content</a>
-<div class="loader" id="loader" aria-hidden="true"><div class="disp" id="loadNum">5<span>30</span></div></div>
+<div class="loader" id="loader" aria-hidden="true"><img src="/favicon.svg" alt="" width="140" height="140" id="loadNum" style="border-radius:22%"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="tint" id="tintR" aria-hidden="true"></div><div class="tint g" id="tintG" aria-hidden="true"></div>
 
@@ -339,15 +342,15 @@ html{overflow-x:clip}
 
 <main id="main" tabindex="-1">
 <section class="hero" id="top">
-  <div class="del d1"><s>Midland collection</s><em>DELETED</em></div>
-  <div class="del d2"><s>Capital One charge-off</s><em>DELETED</em></div>
-  <div class="del d3"><s>60-day late · auto</s><em>DELETED</em></div>
-  <div class="del d4"><s>Hard inquiry</s><em>DELETED</em></div>
+  <div class="del d1"><span>Equifax report</span><em>READ LINE BY LINE</em></div>
+  <div class="del d2"><span>Experian report</span><em>READ LINE BY LINE</em></div>
+  <div class="del d3"><span>TransUnion report</span><em>READ LINE BY LINE</em></div>
+  <div class="del d4"><span>Inaccurate items</span><em>CHALLENGED</em></div>
   <div class="inner">
-    <div class="kicker">Scroll to watch what one round does</div>
+    <div class="kicker">Scroll to see how it works</div>
     <div class="score-wrap">
       <svg class="score-ring" viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="92"/><circle class="f" id="ring" cx="100" cy="100" r="92" pathLength="100" transform="rotate(-90 100 100)"/></svg>
-      <div class="score"><div class="n" id="scoreN">530</div><div class="r" id="scoreR">Poor</div></div>
+      <div class="score"><div class="n" id="scoreN">01</div><div class="r" id="scoreR" style="color:#1FE066">Pull all 3 reports</div></div>
     </div>
     <h1 class="disp" id="h1"><span class="l"><span class="box">Know the score.</span></span><span class="l"><span class="box g" id="h1b">Own the room.</span></span></h1>
     <div class="after" id="after">
@@ -395,17 +398,17 @@ html{overflow-x:clip}
 <section id="remove">
   <div class="wrap kill">
     <div class="rv">
-      <h2 class="h2 disp"><span class="box">What we</span><br><span class="box g">delete.</span></h2>
+      <h2 class="h2 disp"><span class="box">What we</span><br><span class="box g">challenge.</span></h2>
       <p class="sub">Most people carry items that are inaccurate, past their reporting window, or can't be verified. We go after those first, hardest.</p>
     </div>
     <ul id="killList" class="rv">
-      <li>Collections <b>Negative</b></li>
-      <li>Charge-offs <b>Negative</b></li>
-      <li>Late payments <b>Negative</b></li>
-      <li>Hard inquiries <b>Negative</b></li>
-      <li>Repossessions <b>Negative</b></li>
-      <li>Medical bills <b>Negative</b></li>
-      <li>Bankruptcies <b>Negative</b></li>
+      <li>Collections <b>On your report</b></li>
+      <li>Charge-offs <b>On your report</b></li>
+      <li>Late payments <b>On your report</b></li>
+      <li>Hard inquiries <b>On your report</b></li>
+      <li>Repossessions <b>On your report</b></li>
+      <li>Medical bills <b>On your report</b></li>
+      <li>Bankruptcies <b>On your report</b></li>
     </ul>
   </div>
 </section>
@@ -518,7 +521,7 @@ function init3D(){
     const t=clock.getElapsedTime(); const arr=geo.attributes.position.array;
     for(let i=0;i<N;i++){const [a,r,z]=base[i]; const rr=r*(1-progress*.45)+Math.sin(t+i)*.15; const aa=a+t*.08; arr[i*3]=Math.cos(aa)*rr; arr[i*3+1]=Math.sin(aa)*rr*.6; arr[i*3+2]=z;}
     geo.attributes.position.needsUpdate=true;
-    mat.color.setHex(progress<.5?0xff4d4d:0x1FE066); mat.color.lerp(new THREE.Color(0x1FE066),progress);
+    mat.color.setHex(0x1FE066);
     torus.rotation.x=1.2+my*.3; torus.rotation.y=t*.15+mx*.5; torus.scale.setScalar(1+progress*.15);
     pts.rotation.x=.6+my*.2; pts.rotation.y=mx*.3;
     cam.position.y=-scrollY*.003;
@@ -543,19 +546,19 @@ ScrollTrigger.config({ignoreMobileResize:true});
 setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedStyle(l).display!=='none'){ l.style.display='none'; document.body.classList.remove('locked'); } },2500);
 /* ---------- Loader ---------- */
 (function(){
-  const o={v:530},n=document.getElementById('loadNum');
   gsap.timeline({onComplete(){document.body.classList.remove('locked');}})
-    .to(o,{v:720,duration:reduce?0:.6,ease:'power2.out',onUpdate(){const s=String(Math.round(o.v));n.innerHTML=s[0]+'<span>'+s.slice(1)+'</span>';}})
+    .from('#loadNum',{opacity:0,scale:.9,duration:reduce?0:.5,ease:'power2.out'})
     .to('#loader',{yPercent:-100,duration:reduce?0:.45,ease:'power3.inOut'}).set('#loader',{display:'none'})
     .from('.hero .inner > *',{opacity:0,y:20,stagger:.06,duration:.5,ease:'power3.out'},'-=.3');
 })();
 
 /* ---------- Pinned hero: score scrubs with scroll ---------- */
 (function(){
-  const n=document.getElementById('scoreN'), r=document.getElementById('scoreR'), ring=document.getElementById('ring'), o={v:530};
-  const rating=s=>s>=740?'Excellent':s>=700?'Very Good':s>=650?'Good':s>=580?'Fair':'Poor';
-  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',pin:true,scrub:.6,onUpdate(st){progress=st.progress;document.getElementById('tintR').style.opacity=1-st.progress;document.getElementById('tintG').style.opacity=st.progress;}}});
-  tl.to(o,{v:720,ease:'none',duration:1,onUpdate(){const v=Math.round(o.v);n.textContent=v;r.textContent=rating(v);r.style.color=v>=700?'#1FE066':v>=650?'#ffb340':'#ff4d4d';ring.style.strokeDashoffset=100-((v-300)/550)*100;}},0)
+  const n=document.getElementById('scoreN'), r=document.getElementById('scoreR'), ring=document.getElementById('ring'), o={v:0};
+  const steps=['Pull all 3 reports','Read every line','Challenge what\'s wrong','Track every response'];
+  ring.style.strokeDashoffset=100; document.getElementById('tintR').style.opacity=0;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',pin:true,scrub:.6,onUpdate(st){progress=st.progress;document.getElementById('tintG').style.opacity=st.progress;}}});
+  tl.to(o,{v:1,ease:'none',duration:1,onUpdate(){const i=Math.min(3,Math.floor(o.v*4));n.textContent='0'+(i+1);r.textContent=steps[i];ring.style.strokeDashoffset=100-o.v*100;}},0)
     .to('.del.d1',{opacity:1,x:20,duration:.1},.15).to('.del.d2',{opacity:1,x:-20,duration:.1},.35).to('.del.d3',{opacity:1,x:20,duration:.1},.55).to('.del.d4',{opacity:1,x:-20,duration:.1},.72)
     .to('#after',{opacity:1,duration:.15},.85).to('.hint',{opacity:0,duration:.1},.1);
   document.documentElement.classList.add('pinned');
@@ -571,7 +574,7 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
 
 /* ---------- Reveals ---------- */
 ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.12,ease:'power3.out',overwrite:true})});
-ScrollTrigger.create({trigger:'#killList',start:'top 70%',once:true,onEnter(){[...document.querySelectorAll('#killList li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('gone');li.querySelector('b').textContent='Deleted';},400+i*350));}});
+ScrollTrigger.create({trigger:'#killList',start:'top 70%',once:true,onEnter(){[...document.querySelectorAll('#killList li')].forEach((li,i)=>setTimeout(()=>{li.classList.add('checked');li.querySelector('b').textContent='Reviewed';},400+i*350));}});
 } /* end hasGsap */
 
 /* ---------- FAQ / form / ticker ---------- */
