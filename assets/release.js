@@ -87,6 +87,18 @@
     return out.toDataURL('image/png');
   }
 
+  // Clear a field's error as soon as it's fixed
+  form.addEventListener('input', function (e) {
+    var n = e.target.name;
+    if (n === 'name' && e.target.value.trim().length >= 2) showErr('name', false);
+    if (n === 'place' && e.target.value.trim()) showErr('place', false);
+    if (n === 'filmed_on' && e.target.value) showErr('filmed_on', false);
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'name_display') showErr('name_display', false);
+    if (e.target.name === 'adult_and_agree' && e.target.checked) showErr('adult_and_agree', false);
+  });
+
   function showErr(field, on) {
     var el = form.querySelector('[data-err="' + field + '"]');
     if (el) el.hidden = !on;
