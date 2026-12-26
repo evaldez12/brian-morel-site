@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
     name: 'MyFreeScoreNow',
     loginUrl: 'https://member.myfreescorenow.com/login',
     signupUrl: 'https://app.myfreescorenow.com/enroll/B04D0270', // Brian's referral link for new clients (from Brian 2026-12-26; clean URL, not the Mandrill email tracker)
-    earnsReferralFee: true  // true = shows the "may earn a referral fee" note under the sign-up link (FTC rule)
+    earnsReferralFee: false // Brian confirmed 2026-12-26 he is NOT paid for sign-ups, so no FTC note. If that ever changes, set true (note must stay next to the link)
   },
   cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
   resultsApproved: true,    // set true ONLY when every result and quote on the page has proof and a signed release.
