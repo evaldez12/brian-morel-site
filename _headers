@@ -5,3 +5,8 @@
 
 /assets/*
   Cache-Control: public, max-age=3600
+
+/release/*
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

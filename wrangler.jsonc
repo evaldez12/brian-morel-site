@@ -19,5 +19,7 @@
   // Keep the old preview link (brian-morel-site.bizallies.workers.dev) working alongside the domain.
   "workers_dev": true,
   "preview_urls": true,
+  // Signed street-interview releases from /release/ (free KV storage). Read them at /release/admin/.
+  "kv_namespaces": [{ "binding": "RELEASES", "id": "837ceb339d34499abca1265144bb2da9" }],
   "observability": { "enabled": true }
 }

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Street-interview e-sign release. Not a public page: stays out of search and the sitemap. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Interview Release | The Score Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/pages.css?v=5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  body[data-lang="en"] .es, body[data-lang="es"] .en { display: none !important; }
+  .rl-wrap { max-width: 640px; }
+  .rl-lang { display: flex; gap: 8px; margin: 0 0 20px; }
+  .rl-lang button { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .rl-lang button[aria-pressed="true"] { background: var(--green); color: #041007; border-color: var(--green); }
+  .rl-field { margin-bottom: 16px; }
+  .rl-field label, .rl-legend { display: block; font-weight: 600; margin-bottom: 6px; }
+  .rl-hint { font-size: 14px; opacity: .8; margin: 4px 0 0; }
+  .rl-terms { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 8px 0 18px; font-size: 15px; line-height: 1.55; }
+  .rl-terms h2 { font-size: 17px; margin: 0 0 8px; }
+  .rl-terms ol { margin: 8px 0 0; padding-left: 22px; }
+  .rl-terms li { margin-bottom: 6px; }
+  fieldset.rl-radios { border: 0; padding: 0; margin: 0 0 16px; }
+  .rl-radios label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; cursor: pointer; }
+  .rl-sig { position: relative; background: #fff; border-radius: 12px; border: 2px solid var(--line); touch-action: none; }
+  .rl-sig canvas { display: block; width: 100%; height: 180px; border-radius: 10px; cursor: crosshair; }
+  .rl-sig .rl-line { position: absolute; left: 16px; right: 16px; bottom: 40px; border-bottom: 1px solid #b9c0bb; pointer-events: none; }
+  .rl-sig .rl-x { position: absolute; left: 18px; bottom: 44px; color: #6b736e; font-size: 18px; pointer-events: none; }
+  .rl-sigbar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 12px; }
+  .rl-sigbar button { min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+  .rl-err { color: #ff8a8a; font-size: 14px; margin-top: 6px; }
+  .rl-done { text-align: center; padding: 28px 20px; }
+  .rl-done .rl-ref { font-family: "Space Grotesk", sans-serif; font-size: 28px; color: var(--green); letter-spacing: .06em; margin: 8px 0 14px; }
+  .check span { font-weight: 500; }
+</style>
+</head>
+<body data-lang="en">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="../"><img src="/assets/logo-horizontal.svg" alt="The Score Room" width="224" height="56"></a></div></header>
+<main id="main" tabindex="-1">
+
+<section class="hero" style="padding-bottom:12px"><div class="wrap rl-wrap">
+  <h1><span class="en">Street interview release</span><span class="es">Autorización para entrevista en la calle</span></h1>
+  <p class="lead"><span class="en">Thanks for being in our video. Please read this, fill it in and sign below.</span><span class="es">Gracias por aparecer en nuestro video. Lea esto, complételo y firme abajo.</span></p>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap rl-wrap">
+  <div class="rl-lang" role="group" aria-label="Language / Idioma">
+    <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-set-lang="es" aria-pressed="false">Español</button>
+  </div>
+
+  <div class="form-card" id="rl-card">
+  <form id="rl-form" novalidate>
+    <div class="rl-field">
+      <label for="rl-name"><span class="en">Your full name</span><span class="es">Su nombre completo</span></label>
+      <input id="rl-name" name="name" required autocomplete="name" maxlength="120">
+      <div class="rl-err" data-err="name" hidden><span class="en">Please type your name.</span><span class="es">Escriba su nombre.</span></div>
+    </div>
+    <div class="rl-field">
+      <label for="rl-contact"><span class="en">Phone or email (optional, so you can reach us later)</span><span class="es">Teléfono o correo electrónico (opcional, para comunicarse con nosotros después)</span></label>
+      <input id="rl-contact" name="contact" autocomplete="tel" maxlength="160">
+    </div>
+    <div class="f2">
+      <div class="rl-field">
+        <label for="rl-date"><span class="en">Date filmed</span><span class="es">Fecha de la grabación</span></label>
+        <input id="rl-date" name="filmed_on" type="date" required>
+        <div class="rl-err" data-err="filmed_on" hidden><span class="en">Please pick the date.</span><span class="es">Elija la fecha.</span></div>
+      </div>
+      <div class="rl-field">
+        <label for="rl-place"><span class="en">Place filmed</span><span class="es">Lugar de la grabación</span></label>
+        <input id="rl-place" name="place" required maxlength="160">
+        <div class="rl-err" data-err="place" hidden><span class="en">Please add where this was filmed.</span><span class="es">Agregue dónde se grabó.</span></div>
+      </div>
+    </div>
+
+    <div class="rl-terms">
+      <div class="en">
+        <h2>What you give permission to use</h2>
+        <p style="margin:0 0 10px">The video, photos and audio recorded of you today, including your face, your voice and what you said in the interview, on The Score Room's social media (such as Instagram, TikTok, YouTube and Facebook), website and ads. The Score Room is a brand of Prestigious Enterprise Corp ("we," "us").</p>
+        <h2>You understand and agree that</h2>
+        <ol>
+          <li><b>You're an adult.</b> You are 18 or older.</li>
+          <li><b>It's your choice.</b> You were not paid and did not receive anything of value to appear. Saying no is fine.</li>
+          <li><b>We can edit it.</b> We may cut, shorten, caption, and add music or graphics. We won't edit what you said to change its meaning.</li>
+          <li><b>You're not endorsing anyone.</b> Appearing in the video does not mean you are a client of The Score Room or that you recommend its services, and we won't present it that way.</li>
+          <li><b>Your credit stays private.</b> We won't ask for your credit score, accounts, or debts. If you mention any of them, that part gets cut.</li>
+          <li><b>You can change your mind.</b> You can withdraw this permission at any time by text or email<span data-withdraw-en></span>. We will stop using the video in new posts and ads and take it down from our own pages within 14 days. Copies that other people already shared may stay online.</li>
+        </ol>
+      </div>
+      <div class="es">
+        <h2>Lo que da permiso para usar</h2>
+        <p style="margin:0 0 10px">El video, las fotos y el audio que se grabaron de usted hoy, incluidos su cara, su voz y lo que dijo en la entrevista, en las redes sociales de The Score Room (como Instagram, TikTok, YouTube y Facebook), su sitio web y sus anuncios. The Score Room es una marca de Prestigious Enterprise Corp ("nosotros").</p>
+        <h2>Usted entiende y acepta que</h2>
+        <ol>
+          <li><b>Es mayor de edad.</b> Tiene 18 años o más.</li>
+          <li><b>Es su decisión.</b> No recibió pago ni nada de valor por aparecer. Puede decir que no.</li>
+          <li><b>Podemos editarlo.</b> Podemos cortar, acortar, poner subtítulos y agregar música o gráficos. No editaremos lo que dijo para cambiar su significado.</li>
+          <li><b>No está recomendando a nadie.</b> Aparecer en el video no significa que es cliente de The Score Room ni que recomienda sus servicios, y no lo presentaremos de esa manera.</li>
+          <li><b>Su crédito se mantiene privado.</b> No le pediremos su puntaje de crédito, cuentas ni deudas. Si menciona alguno, esa parte se corta.</li>
+          <li><b>Puede cambiar de opinión.</b> Puede retirar este permiso en cualquier momento por mensaje de texto o correo electrónico<span data-withdraw-es></span>. Dejaremos de usar el video en nuevas publicaciones y anuncios y lo quitaremos de nuestras propias páginas dentro de 14 días. Las copias que otras personas ya compartieron pueden quedar en línea.</li>
+        </ol>
+      </div>
+    </div>
+
+    <fieldset class="rl-radios">
+      <legend class="rl-legend"><span class="en">How your name appears</span><span class="es">Cómo aparece su nombre</span></legend>
+      <label><input type="radio" name="name_display" value="first"><span class="en">My first name only</span><span class="es">Solo mi primer nombre</span></label>
+      <label><input type="radio" name="name_display" value="none"><span class="en">No name</span><span class="es">Sin nombre</span></label>
+      <div class="rl-err" data-err="name_display" hidden><span class="en">Please choose one.</span><span class="es">Elija una opción.</span></div>
+    </fieldset>
+
+    <div class="rl-field">
+      <div class="rl-legend" id="rl-sig-label"><span class="en">Sign with your finger</span><span class="es">Firme con el dedo</span></div>
+      <div class="rl-sig"><canvas id="rl-canvas" role="img" aria-labelledby="rl-sig-label"></canvas><span class="rl-x" aria-hidden="true">✕</span><span class="rl-line" aria-hidden="true"></span></div>
+      <div class="rl-sigbar"><span class="rl-hint"><span class="en">Typing your name above and signing here is your legal signature.</span><span class="es">Escribir su nombre arriba y firmar aquí es su firma legal.</span></span><button type="button" id="rl-clear"><span class="en">Clear</span><span class="es">Borrar</span></button></div>
+      <div class="rl-err" data-err="signature" hidden><span class="en">Please sign in the box.</span><span class="es">Firme dentro del recuadro.</span></div>
+    </div>
+
+    <label class="check"><input type="checkbox" name="adult_and_agree" id="rl-agree"><span><span class="en">I'm 18 or older, I've read this release, and I agree to it.</span><span class="es">Tengo 18 años o más, leí esta autorización y la acepto.</span></span></label>
+    <div class="rl-err" data-err="adult_and_agree" hidden><span class="en">Please check this box to sign.</span><span class="es">Marque esta casilla para firmar.</span></div>
+
+    <div class="rl-field" style="margin-top:16px">
+      <label for="rl-note"><span class="en">For Brian: how to spot them in the footage (optional)</span><span class="es">Para Brian: cómo reconocerlo en el video (opcional)</span></label>
+      <input id="rl-note" name="match_note" maxlength="200">
+    </div>
+
+    <div class="form-error" id="rl-formerr" role="alert" hidden></div>
+    <button type="submit" class="btn primary" id="rl-submit" style="width:100%;padding:17px;margin-top:8px"><span class="en">Sign release</span><span class="es">Firmar autorización</span></button>
+  </form>
+  </div>
+
+  <div class="form-card rl-done" id="rl-done" hidden tabindex="-1">
+    <h2><span class="en">Signed. Thank you!</span><span class="es">Firmado. ¡Gracias!</span></h2>
+    <p><span class="en">Your reference number:</span><span class="es">Su número de referencia:</span></p>
+    <div class="rl-ref" id="rl-ref"></div>
+    <p><span class="en">Please hand the phone back to Brian.</span><span class="es">Por favor, devuélvale el teléfono a Brian.</span></p>
+    <button type="button" class="btn ghost" id="rl-next" style="margin-top:8px"><span class="en">Next person</span><span class="es">Siguiente persona</span></button>
+  </div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© <span id="yr">2026</span> <span data-fill-soft="legalName">Prestigious Enterprise Corp</span></span>
+  <nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav>
+</div></footer>
+<script src="../assets/site-config.js?v=9"></script>
+<script src="../assets/release.js?v=1"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

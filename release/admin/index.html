@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signed releases | The Score Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/pages.css?v=5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  .ad-wrap { max-width: 760px; }
+  .ad-login { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .ad-login > div { flex: 1 1 240px; }
+  .ad-login label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .ad-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 18px 0; }
+  .ad-bar input { max-width: 320px; }
+  .ad-rec { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; background: rgba(255,255,255,.03); break-inside: avoid; }
+  .ad-rec h2 { font-size: 19px; margin: 0 0 10px; }
+  .ad-rec dl { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 6px 14px; margin: 0 0 12px; font-size: 15px; }
+  .ad-rec dt { opacity: .75; }
+  .ad-rec dd { margin: 0; overflow-wrap: anywhere; }
+  .ad-rec img { display: block; width: 100%; max-width: 420px; height: auto; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  .ad-msg { margin: 14px 0; }
+  .ad-btn { min-height: 44px; }
+  @media print {
+    header.top, footer.foot, .ad-login, .ad-bar, .skip { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .ad-rec { border-color: #999; background: #fff; color: #000; page-break-inside: avoid; }
+    .ad-rec dt { opacity: 1; color: #444; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-horizontal.svg" alt="The Score Room" width="224" height="56"></a></div></header>
+<main id="main" tabindex="-1">
+<section class="hero" style="padding-bottom:8px"><div class="wrap ad-wrap">
+  <h1>Signed releases</h1>
+  <p class="lead">Every street-interview release signed at thescoreroom.com/release. Only people with the passcode can see this list.</p>
+</div></section>
+<section style="padding-top:8px"><div class="wrap ad-wrap">
+  <form class="ad-login" id="ad-form">
+    <div><label for="ad-key">Passcode</label><input id="ad-key" type="password" autocomplete="current-password" required></div>
+    <button type="submit" class="btn primary ad-btn">Show releases</button>
+  </form>
+  <div class="ad-msg" id="ad-msg" role="status" aria-live="polite"></div>
+  <div class="ad-bar" id="ad-bar" hidden>
+    <div><label for="ad-find" class="sr-only">Search by name or place</label><input id="ad-find" type="search" placeholder="Search name or place"></div>
+    <div><button type="button" class="btn ghost ad-btn" id="ad-print">Print or save as PDF</button> <button type="button" class="btn ghost ad-btn" id="ad-out">Lock</button></div>
+  </div>
+  <div id="ad-list"></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>The Score Room · internal page</span></div></footer>
+<script src="../../assets/release-admin.js?v=1"></script>
+</body>
+</html>

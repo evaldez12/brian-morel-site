@@ -5,6 +5,7 @@
   The same lead.js file also works on Cloudflare Pages, so either setup is supported.
 */
 import { onRequestPost } from './functions/api/lead.js';
+import { saveRelease, listReleases } from './functions/api/release.js';
 
 // Public pages listed in the sitemap. The thank-you page and the preview versions stay out.
 const PUBLIC_PAGES = ['/', '/giveaway/', '/giveaway/rules/', '/partners/', '/privacy/', '/terms/', '/sms-terms/'];
@@ -20,6 +21,9 @@ export default {
         status: 405, headers: { 'Content-Type': 'application/json' },
       });
     }
+    // Street-interview e-sign releases (kept apart from leads; see functions/api/release.js).
+    if (url.pathname === '/api/release' && request.method === 'POST') return saveRelease(request, env);
+    if (url.pathname === '/api/releases' && request.method === 'GET') return listReleases(request, env);
     // Sitemap built from whatever domain the site runs on, so it never needs editing.
     if (url.pathname === '/sitemap.xml') {
       const today = new Date().toISOString().slice(0, 10);
@@ -32,7 +36,7 @@ export default {
     if (url.pathname === '/robots.txt') {
       const live = String(env.SITE_LIVE) === 'true';
       const txt = live
-        ? `User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /api/\n\nSitemap: ${url.origin}/sitemap.xml\n`
+        ? `User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /release/\nDisallow: /client-center/\nDisallow: /api/\n\nSitemap: ${url.origin}/sitemap.xml\n`
         : 'User-agent: *\nDisallow: /\n';
       return new Response(txt, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     }
