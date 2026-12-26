@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
   creditMonitoring: {       // the score app clients use (IdentityIQ today; Brian may switch). Shown on /client-center/
     name: 'MyFreeScoreNow',
     loginUrl: 'https://member.myfreescorenow.com/login',
-    signupUrl: '',          // Brian's referral link for new clients
+    signupUrl: 'https://app.myfreescorenow.com/enroll/B04D0270', // Brian's referral link for new clients (from Brian 2026-12-26; clean URL, not the Mandrill email tracker)
     earnsReferralFee: true  // true = shows the "may earn a referral fee" note under the sign-up link (FTC rule)
   },
   cfAnalyticsToken: '',     // Cloudflare Web Analytics token (free, no cookies). Blank = off
