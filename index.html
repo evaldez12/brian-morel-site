@@ -76,7 +76,8 @@ nav .btn{padding:12px 18px;font-size:12px;background:#fff;color:#000;white-space
 .del{position:absolute;font-size:13px;font-weight:700;background:#000;color:#fff;padding:8px 12px;opacity:0;white-space:nowrap;border:1px solid var(--line)}
 .del span{color:#fff}
 .del em{font-style:normal;color:var(--green);margin-left:8px}
-@media(max-width:700px){.score .r{letter-spacing:.12em;font-size:11px}}
+@media(min-width:900px){.hero{padding:92px 0 16px}.score-ring{width:clamp(200px,calc(100vh - 440px),520px)}.score .n{font-size:clamp(100px,calc(50vh - 220px),260px)}}
+.hero .real{font-size:14px;line-height:1.5;color:#c9cfcb;margin:14px 0 18px}
 .del.d1{left:0;top:18%}.del.d2{right:0;top:30%}.del.d3{left:4%;bottom:22%}.del.d4{right:4%;bottom:14%}
 @media(max-width:700px){.del{display:none}}
 
@@ -132,7 +133,6 @@ section{position:relative;z-index:2;padding:clamp(70px,9vw,120px) 0}
 .kill li b{font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);padding:6px 10px;border:1px solid rgba(255,77,77,.4)}
 .kill li.gone b{color:var(--green);border-color:rgba(31,224,102,.5)}
 .kill li.checked b{color:var(--green);border-color:rgba(31,224,102,.5)}
-#tintR{display:none}
 @media(max-width:900px){.kill{grid-template-columns:1fr;gap:30px}}
 
 /* Proof wall */
@@ -350,8 +350,9 @@ html{overflow-x:clip}
     <div class="kicker">Scroll to see how it works</div>
     <div class="score-wrap">
       <svg class="score-ring" viewBox="0 0 200 200"><circle class="t" cx="100" cy="100" r="92"/><circle class="f" id="ring" cx="100" cy="100" r="92" pathLength="100" transform="rotate(-90 100 100)"/></svg>
-      <div class="score"><div class="n" id="scoreN">01</div><div class="r" id="scoreR" style="color:#1FE066">Pull all 3 reports</div></div>
+      <div class="score" aria-hidden="true"><div class="n" id="scoreN">530</div><div class="r" id="scoreR">Poor</div></div>
     </div>
+    <p class="real">Real client: 530 to 720 in 3 months. Results vary.</p>
     <h1 class="disp" id="h1"><span class="l"><span class="box">Know the score.</span></span><span class="l"><span class="box g" id="h1b">Own the room.</span></span></h1>
     <div class="after" id="after">
       <a href="#book" class="btn g">Book my free consultation</a>
@@ -521,7 +522,7 @@ function init3D(){
     const t=clock.getElapsedTime(); const arr=geo.attributes.position.array;
     for(let i=0;i<N;i++){const [a,r,z]=base[i]; const rr=r*(1-progress*.45)+Math.sin(t+i)*.15; const aa=a+t*.08; arr[i*3]=Math.cos(aa)*rr; arr[i*3+1]=Math.sin(aa)*rr*.6; arr[i*3+2]=z;}
     geo.attributes.position.needsUpdate=true;
-    mat.color.setHex(0x1FE066);
+    mat.color.setHex(progress<.5?0xff4d4d:0x1FE066); mat.color.lerp(new THREE.Color(0x1FE066),progress);
     torus.rotation.x=1.2+my*.3; torus.rotation.y=t*.15+mx*.5; torus.scale.setScalar(1+progress*.15);
     pts.rotation.x=.6+my*.2; pts.rotation.y=mx*.3;
     cam.position.y=-scrollY*.003;
@@ -554,11 +555,11 @@ setTimeout(()=>{ const l=document.getElementById('loader'); if(l && getComputedS
 
 /* ---------- Pinned hero: score scrubs with scroll ---------- */
 (function(){
-  const n=document.getElementById('scoreN'), r=document.getElementById('scoreR'), ring=document.getElementById('ring'), o={v:0};
-  const steps=['Pull all 3 reports','Read every line','Dispute what\'s wrong','Track every response'];
-  ring.style.strokeDashoffset=100; document.getElementById('tintR').style.opacity=0;
-  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',pin:true,scrub:.6,onUpdate(st){progress=st.progress;document.getElementById('tintG').style.opacity=st.progress;}}});
-  tl.to(o,{v:1,ease:'none',duration:1,onUpdate(){const i=Math.min(3,Math.floor(o.v*4));n.textContent='0'+(i+1);r.textContent=steps[i];ring.style.strokeDashoffset=100-o.v*100;}},0)
+  const n=document.getElementById('scoreN'), r=document.getElementById('scoreR'), ring=document.getElementById('ring'), o={v:530};
+  const rating=s=>s>=740?'Very Good':s>=670?'Good':s>=580?'Fair':'Poor';
+  ring.style.strokeDashoffset=100-((530-300)/550)*100;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=220%',pin:true,scrub:.6,onUpdate(st){progress=st.progress;document.getElementById('tintR').style.opacity=1-st.progress;document.getElementById('tintG').style.opacity=st.progress;}}});
+  tl.to(o,{v:720,ease:'none',duration:1,onUpdate(){const v=Math.round(o.v);n.textContent=v;r.textContent=rating(v);r.style.color=v>=670?'#1FE066':v>=580?'#ffb340':'#ff4d4d';ring.style.strokeDashoffset=100-((v-300)/550)*100;}},0)
     .to('.del.d1',{opacity:1,x:20,duration:.1},.15).to('.del.d2',{opacity:1,x:-20,duration:.1},.35).to('.del.d3',{opacity:1,x:20,duration:.1},.55).to('.del.d4',{opacity:1,x:-20,duration:.1},.72)
     .to('#after',{opacity:1,duration:.15},.85).to('.hint',{opacity:0,duration:.1},.1);
   document.documentElement.classList.add('pinned');
